@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>簡易掲示板</title>
+  <style>
+    body { max-width: 640px; margin: 2rem auto; font-family: sans-serif; }
+    .post { border-bottom: 1px solid #ccc; padding: 1rem 0; }
+    .meta { color: #666; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <h1>簡易掲示板</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">投稿</button>
+  </form>
+
+  <hr>
+
+  {% for post in posts %}
+    <div class="post">
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.body|linebreaksbr }}</p>
+      <div class="meta">{{ post.name }} / {{ post.created_at|date:"Y/m/d H:i" }}</div>
+    </div>
+  {% empty %}
+    <p>まだ投稿がありません。</p>
+  {% endfor %}
+</body>
+</html>

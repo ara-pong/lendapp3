@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>削除の確認</h1>
+<p>「{{ item.name }}」を削除します。本当によろしいですか？</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" style="color: red;">本当に削除する</button>
+</form>
+<p><a href="{% url 'equipment:list' %}">キャンセル</a></p>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>削除の確認</h1>
+<p>「{{ category.name }}」を削除します。本当によろしいですか？</p>
+<p>関連する備品はカテゴリ未設定になります。</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" style="color: red;">本当に削除する</button>
+</form>
+<p><a href="{% url 'equipment:category_list' %}">キャンセル</a></p>
+{% endblock %}
